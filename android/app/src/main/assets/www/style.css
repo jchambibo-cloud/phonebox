@@ -562,8 +562,11 @@ body.night #navCard, body.night #navChip { display: none; }
 .volume-unavailable .volr, .w-volume.unavailable .vb { opacity: .35; pointer-events: none; }
 .w-volume.unavailable .vb-v { color: var(--muted); }
 input[type=range] { -webkit-appearance: none; appearance: none; flex: 1; min-width: 0; height: 28px; background: transparent; }
-input[type=range]::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: linear-gradient(to right, var(--text) var(--p, 50%), rgba(255, 255, 255, .14) var(--p, 50%)); }
-input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 16px; height: 16px; border-radius: 50%; background: var(--text); margin-top: -6px; box-shadow: 0 1px 4px rgba(0, 0, 0, .5); }
+input[type=range]::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: linear-gradient(to right, var(--text) var(--p, 50%), rgba(255, 255, 255, .14) var(--p, 50%)); }
+/* #2146: the volume/seek thumb at 16px read as a near-invisible dot on a phone screen photographed at arm's length;
+   20px (plus the generic .ic-style drag hit-slop already on .vol-guard) is the smallest bump that reads as a real
+   handle without the track looking chunky. margin-top keeps it centered on the now-6px track: (20-6)/2. */
+input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 20px; height: 20px; border-radius: 50%; background: var(--text); margin-top: -7px; box-shadow: 0 1px 4px rgba(0, 0, 0, .5); }
 .w-media.idle .m-progress, .w-media.idle .m-controls .ic:not(.play) { opacity: .35; }
 .offline-msg {
   position: absolute; top: 0; right: 0; bottom: 0; left: 0; display: none; flex-direction: column; align-items: center; justify-content: center; gap: 6px;

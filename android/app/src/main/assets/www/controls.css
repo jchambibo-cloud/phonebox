@@ -100,7 +100,12 @@ input.deck-mic-big-slider::-moz-range-track{width:8px}input.deck-mic-big-slider:
   .deck-media-header~.deck-track{font-size:13px;line-height:1.2}
   .deck-media-header~.deck-caption{font-size:10px;line-height:1.1}
   .deck-media-header~.deck-toolbar{gap:3px}
-  .deck-media-header~.deck-toolbar>.deck-button{flex:1;min-width:0;min-height:26px;padding:0}
+  /* The visual button stays the same height the tight 2x2 layout was tuned for (#1283's test fixes it at
+     26px so the toolbar never overflows a 2-row widget), but at this size it is too small to tap reliably.
+     ::before adds a few px of invisible hit-slop above and below each button (not left/right, so it can't
+     steal taps meant for the next button over) without changing anything the layout math depends on. */
+  .deck-media-header~.deck-toolbar>.deck-button{flex:1;min-width:0;min-height:26px;padding:0;font-size:14px;position:relative}
+  .deck-media-header~.deck-toolbar>.deck-button::before{content:'';position:absolute;top:-6px;bottom:-6px;left:0;right:0}
 }
 /* Spotify library (#1283) */
 .spl-tabs{display:flex;gap:6px;margin-bottom:6px;flex:none}.spl-tabs .deck-button{flex:1;min-height:34px;padding:5px 8px}.spl-back{gap:6px}.spl-arrow{font-size:22px;line-height:1;width:16px;flex:none}.control-deck .deck-button.spl-more{min-height:38px;flex:none}
