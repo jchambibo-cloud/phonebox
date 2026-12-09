@@ -349,6 +349,7 @@ W.media = {
     };
     const startScrub = (id, ms) => { scrub = { id, ms, key: trackKey() }; bar.classList.add('scrubbing'); paintScrub(ms); };
     const dropBar = holdDrag(bar, {
+      instant: true, // the bar is big now: it answers at once, without the 300 ms hold
       start: (x) => {
         if (!canScrub()) return false;
         clearTimeout(seekTimer);
@@ -411,7 +412,7 @@ W.media = {
     // Touch and mouse reach the slider through a cover over it, held like the position bar (#881); the slider itself
     // keeps the keyboard. The cover sets the slider and fires its own input / change events, so the code above runs.
     const volAt = (x) => {
-      const r = vol.getBoundingClientRect(), thumb = 16;
+      const r = vol.getBoundingClientRect(), thumb = parseFloat(getComputedStyle(vol, '::-webkit-slider-thumb').width) || 16; // the real thumb: it is no longer 16px
       const f = Math.min(1, Math.max(0, (x - r.left - thumb / 2) / Math.max(1, r.width - thumb)));
       vol.value = String(Math.round(f * 100));
       vol.dispatchEvent(new Event('input', { bubbles: true }));
